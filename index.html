@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt' 'sha384-uAW/BNsw1SMq+tPBRzou6/8ojcP94/00kxZEXyYxh2KyQGk2WLtcbodLNZ6S4aOy'; style-src 'sha384-15fJ6XufBw2ifClamyKsNQGf5j+VZqsdNRh1aYdccMAYUCmtWknxwfO9cnjwLZD2' 'sha384-Z2C5aNTA/kxfk1s7hzCHExhJq7h2RQ7t9qam2IhxwOjmAL6i6s3cyHTa5UapZzYy'; script-src-attr 'none'; style-src-attr 'none'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt' 'sha384-c2WLyqehwbKdnN+CgCMPb+uLZNbImfzjBTBavd1hkYFMEl00c/hP8Ydr4LHZEw1Q'; style-src 'sha384-t9d4ngh7we2KZKlYcM1/fyTjW10wO1KIQgy4o+R+y2P14wY0Oz12qeHtbV0Z+vLP' 'sha384-tXKOZiyOw8/nrCWt6oHX4lzF17FZBg/bby7t2V02NVRGKknTxkXJMOREQ4gDidIJ'; script-src-attr 'none'; style-src-attr 'none'; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="referrer" content="no-referrer">
 <title>Cluley — Sugar-free mints</title>
@@ -52,6 +52,16 @@
 #details button+button{background:transparent;color:inherit}
 .artwork,.floating{width:100%;height:100%;display:block}
 .floating{will-change:transform}
+
+.signature{position:absolute;bottom:22px;right:28px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);background:var(--cream);padding:5px 15px 5px 18px;border-radius:99px;transform:rotate(-4deg);box-shadow:0 3px 0 #2b101422;pointer-events:none}
+.signature span{font:800 10px/1 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.signature svg{width:73px;height:34px;transform:rotate(-3deg)}
+html.m .signature{right:auto;left:50%;bottom:calc(6px + var(--sb,0px));transform:translateX(-50%);padding:0;background:none;box-shadow:none;white-space:nowrap}
+html.m .signature svg{height:30px;width:65px;transform:rotate(-6deg)}
+html.m .signature:before,html.m .signature:after{content:"";width:28px;height:1px;background:currentColor;opacity:.4}
+html.m .ctrl{bottom:calc(44px + var(--sb,0px))}
+html.m .sel{bottom:calc(108px + var(--sb,0px))}
+html.m .desc{bottom:calc(174px + var(--sb,0px))}
 </style>
 <style>
 :root{--cream:#fff5ea;--ink:#2b1014;--c1:#ffcdc9;--c2:#f0847c;--head:#fff5ea;--ease:cubic-bezier(.2,.7,.1,1)}
@@ -155,6 +165,16 @@ html.m .add:hover{background:var(--cream);color:var(--ink);transform:none}
 #details button+button{background:transparent;color:inherit}
 .artwork,.floating{width:100%;height:100%;display:block}
 .floating{will-change:transform}
+
+.signature{position:absolute;bottom:22px;right:28px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);background:var(--cream);padding:5px 15px 5px 18px;border-radius:99px;transform:rotate(-4deg);box-shadow:0 3px 0 #2b101422;pointer-events:none}
+.signature span{font:800 10px/1 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.signature svg{width:73px;height:34px;transform:rotate(-3deg)}
+html.m .signature{right:auto;left:50%;bottom:calc(6px + var(--sb,0px));transform:translateX(-50%);padding:0;background:none;box-shadow:none;white-space:nowrap}
+html.m .signature svg{height:30px;width:65px;transform:rotate(-6deg)}
+html.m .signature:before,html.m .signature:after{content:"";width:28px;height:1px;background:currentColor;opacity:.4}
+html.m .ctrl{bottom:calc(44px + var(--sb,0px))}
+html.m .sel{bottom:calc(108px + var(--sb,0px))}
+html.m .desc{bottom:calc(174px + var(--sb,0px))}
 </style>
 </head>
 <body>
@@ -181,6 +201,9 @@ html.m .add:hover{background:var(--cream);color:var(--ink);transform:none}
   <button class="arr up" id="up" aria-label="Previous flavour"><svg viewBox="0 0 18 18"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button>
   <div class="sel" id="sel"></div>
   <button class="arr dn" id="dn" aria-label="Next flavour"><svg viewBox="0 0 18 18"><path d="M9 3v12M4 10l5 5 5-5"/></svg></button>
+  <footer class="signature" aria-label="Made by Akash">
+    <span>Made by</span> <svg role="img" aria-label="Akash" viewBox="-70 -820 2334 1080"><g transform="scale(1 -1)" fill="currentColor"><path transform="translate(0 0)" d="M61 -33Q43 -23 41.5 -11.0Q40 1 55.0 31.0Q70 61 102 124Q126 169 134.5 194.5Q143 220 144.0 231.0Q145 242 145 245Q143 254 147.0 259.5Q151 265 160 269Q165 274 183.0 287.0Q201 300 211 318Q220 339 231.5 361.0Q243 383 262.0 416.5Q281 450 313 504Q333 539 360.5 583.0Q388 627 415 663Q426 677 438.0 685.0Q450 693 459 693Q481 693 503.0 681.5Q525 670 542.0 653.0Q559 636 565 621Q570 613 569.0 587.0Q568 561 565.0 524.0Q562 487 558 445Q555 404 549.0 348.0Q543 292 537.5 231.0Q532 170 529.0 113.5Q526 57 529 15Q530 6 529.0 -2.0Q528 -10 528 -15Q522 -21 502.0 -20.5Q482 -20 463.0 -14.0Q444 -8 442 1Q439 4 438.0 6.0Q437 8 438.0 25.5Q439 43 441 90L446 243L433 242Q424 242 400.5 240.0Q377 238 349.5 234.5Q322 231 299.0 227.5Q276 224 267 221Q258 221 245.5 209.0Q233 197 222 178Q218 164 207.5 148.5Q197 133 197 128Q190 123 185.5 116.0Q181 109 181 109Q181 103 172.5 79.5Q164 56 150.5 27.5Q137 -1 123 -22L96 -60ZM300 311Q300 311 311.0 313.0Q322 315 337.5 317.5Q353 320 365 320Q388 326 403.5 329.0Q419 332 429.0 332.5Q439 333 445 330Q449 325 452.5 324.0Q456 323 456 323Q457 325 460.0 344.0Q463 363 467.0 391.0Q471 419 475.0 449.5Q479 480 482.0 506.5Q485 533 486 548Q487 567 485.0 582.5Q483 598 483 598Q477 598 460.5 576.5Q444 555 422.5 519.5Q401 484 380 443Q370 424 361.5 413.0Q353 402 348 402Q346 400 337.5 386.5Q329 373 319.5 356.5Q310 340 303.5 326.5Q297 313 300 311Z"/><path transform="translate(511 0)" d="M128 -3Q120 0 107.0 13.5Q94 27 84.0 43.5Q74 60 74 71Q79 82 87.5 110.0Q96 138 107 173Q115 184 119.5 198.5Q124 213 128 225Q136 243 146.0 266.0Q156 289 165.5 313.0Q175 337 183 355Q197 385 206.5 407.5Q216 430 225.5 452.0Q235 474 246 501Q261 532 273.5 562.5Q286 593 295.5 617.0Q305 641 307 651Q306 659 309.0 662.5Q312 666 317 667Q322 670 333.0 671.0Q344 672 348 672Q360 670 372.5 652.5Q385 635 385 623Q385 607 369.5 563.5Q354 520 325 461Q290 386 272.5 345.0Q255 304 249.0 287.0Q243 270 244 265Q244 265 252.0 268.0Q260 271 276 282Q287 289 301.0 300.0Q315 311 328.5 320.0Q342 329 350 331Q355 335 364.0 341.0Q373 347 381 352Q400 366 411.0 361.0Q422 356 431 344Q442 331 439.5 316.5Q437 302 408 279Q386 263 361.0 248.5Q336 234 315.5 223.0Q295 212 286 205Q286 205 295.0 192.0Q304 179 312 167Q320 151 332.0 126.5Q344 102 350 92Q361 76 372.5 71.0Q384 66 407 74Q422 78 432.5 73.5Q443 69 450 59Q454 51 454.0 43.0Q454 35 441 24Q413 5 386.5 -8.5Q360 -22 336 -6Q315 10 296.5 30.5Q278 51 255 81Q255 85 249.0 98.0Q243 111 241 113Q237 121 232.5 127.5Q228 134 228 134Q225 145 220.5 152.0Q216 159 209 160Q205 157 200.0 150.0Q195 143 190 133Q184 118 178.0 103.5Q172 89 168.0 72.5Q164 56 163 33Q164 22 154.0 9.5Q144 -3 128 -3Z"/><path transform="translate(885 0)" d="M124 21Q120 29 106.5 37.0Q93 45 93 49Q93 53 88.5 61.5Q84 70 80 74Q75 80 83.0 103.5Q91 127 107.0 161.0Q123 195 142 230Q150 238 158.0 251.0Q166 264 170 268Q170 272 173.0 275.5Q176 279 180 279L188 295Q190 299 200.5 311.0Q211 323 226.0 337.5Q241 352 256.5 365.0Q272 378 282 384Q303 398 325.5 397.0Q348 396 364 383Q367 380 377.5 371.0Q388 362 401.5 351.0Q415 340 425 331L462 298L445 248Q432 208 438.5 178.0Q445 148 457 126Q462 115 470.5 109.0Q479 103 493 101Q501 100 508.0 95.0Q515 90 515 79Q515 55 506.5 44.5Q498 34 488 32Q455 28 425.0 39.0Q395 50 371 96Q367 102 360.5 118.5Q354 135 353 140Q349 135 342.5 127.5Q336 120 330 114Q259 42 208.5 20.5Q158 -1 124 21ZM179 104Q186 103 201.0 111.5Q216 120 241 140Q275 169 297.0 188.0Q319 207 340 237L362 273Q352 296 344.0 303.0Q336 310 328 310Q315 310 297.0 293.5Q279 277 256.5 245.5Q234 214 206 167Q193 145 186.0 124.5Q179 104 179 104Z"/><path transform="translate(1331 0)" d="M153 -6Q119 8 103.5 23.5Q88 39 91 51Q93 57 98.0 62.0Q103 67 120.5 66.5Q138 66 175 57Q186 57 197.0 58.0Q208 59 217.5 61.0Q227 63 233 66Q238 68 236.0 71.5Q234 75 229 79Q225 84 220.0 85.5Q215 87 211 87Q209 92 202.5 97.0Q196 102 187 108Q165 126 147.0 140.0Q129 154 133 161Q133 165 133.0 165.5Q133 166 133 166Q126 166 120.0 185.5Q114 205 114 221Q114 241 122.5 261.0Q131 281 144.5 299.0Q158 317 172 331Q191 349 212.5 366.5Q234 384 259.5 398.0Q285 412 316 420Q330 423 348.0 423.0Q366 423 374 418Q382 423 394.0 415.5Q406 408 418.0 395.0Q430 382 436 369Q436 357 435.5 339.5Q435 322 433.0 309.0Q431 296 424 296Q424 296 421.5 295.5Q419 295 419 290Q419 280 404 267Q385 254 368.0 246.0Q351 238 342 245Q336 249 331.0 253.0Q326 257 322 263Q322 263 319.5 267.5Q317 272 317 276Q317 280 320.0 283.5Q323 287 323 287Q337 300 344.5 311.0Q352 322 355.0 330.5Q358 339 358 344Q358 350 355.5 351.5Q353 353 345 353Q340 353 323.5 345.0Q307 337 289.0 325.5Q271 314 261 305Q257 298 255.5 296.0Q254 294 250 294Q250 298 245.0 293.0Q240 288 233.0 279.0Q226 270 219.0 260.0Q212 250 208 244Q207 235 203.5 227.5Q200 220 201 212Q202 202 211.0 193.0Q220 184 237 170Q272 144 289.5 129.0Q307 114 314.0 105.0Q321 96 323 87Q340 56 327.0 33.5Q314 11 287 -1Q277 -6 252.0 -10.5Q227 -15 199.5 -14.5Q172 -14 153 -6Z"/><path transform="translate(1681 0)" d="M139 38Q132 37 123.5 43.5Q115 50 108 55Q98 67 94.0 76.0Q90 85 90.0 96.0Q90 107 92 122Q97 138 104.0 165.0Q111 192 121 223Q123 235 128.5 251.5Q134 268 140.0 283.5Q146 299 149 307Q156 332 163.5 355.0Q171 378 182.0 408.0Q193 438 209 484Q231 544 242.0 574.0Q253 604 258.0 617.0Q263 630 265 638Q265 646 276.5 653.5Q288 661 297 661Q311 660 324.0 644.5Q337 629 342.0 607.5Q347 586 335 566Q319 530 303.5 485.5Q288 441 273.0 397.0Q258 353 243 316Q242 311 236.5 299.0Q231 287 227 279Q223 271 219.5 264.0Q216 257 216 257Q215 251 212.0 240.0Q209 229 206 221Q205 216 203.0 208.0Q201 200 200 192Q205 198 214.0 206.5Q223 215 237 228Q253 242 265.0 252.0Q277 262 289 270Q300 278 309.5 285.0Q319 292 319 292Q321 295 323.5 299.0Q326 303 329 304Q331 306 336.0 309.5Q341 313 346 317Q355 323 365.0 327.0Q375 331 386.0 333.0Q397 335 407 335Q419 335 432.0 325.5Q445 316 456 299Q466 286 468.5 268.5Q471 251 469 222Q469 214 464.5 192.0Q460 170 458 159L449 125H457Q468 129 478.5 126.0Q489 123 489 123Q494 120 498.5 116.0Q503 112 507 110Q513 102 505.0 87.0Q497 72 487 66Q463 50 444.5 46.0Q426 42 406 53Q387 66 380.5 84.0Q374 102 375 133Q379 177 380.0 196.5Q381 216 370 216Q358 216 337.5 204.5Q317 193 292.0 173.5Q267 154 242.5 130.5Q218 107 199 83Q187 68 173.0 53.5Q159 39 139 38Z"/></g><path fill="currentColor" d="M90 155 Q1077 0 2154 125 Q1077 70 90 195Z"/></svg>
+  </footer>
 </main>
 
 <dialog id="details" aria-labelledby="title"><h2 id="title"></h2><p></p><form method="dialog"><button>Close</button><button id="clear" hidden>Empty tin</button></form></dialog>
@@ -277,7 +300,7 @@ html.m .add:hover{background:var(--cream);color:var(--ink);transform:none}
       stage.style.width = Dw + 'px'; art._w = Dw; stage.style.height = Hs + 'px'; stage.style.setProperty('--sb', sb + 'px');
       stage.style.transform = `scale(${scale})`; stage._x = 0; stage._y = 0;
       // the art keeps its desktop arrangement, shrunk and anchored by the lid: lid sits above the buttons, splash runs off the left edge
-      const bottom = Hs - 212 - sb;
+      const bottom = Hs - 236 - sb;
       artS = Math.max(.44, Math.min(.62, (bottom - 395) / 466));
       art._x = Dw + 6 - 1263 * artS; art._y = bottom - 847 * artS;
       art.style.transform = `translate(${art._x}px,${art._y}px) scale(${artS})`;
